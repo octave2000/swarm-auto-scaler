@@ -1,0 +1,19 @@
+config:
+  target: "http://localhost"
+  phases:
+    - duration: 180
+      arrivalRate: 20000
+      name: "Immediate extreme load"
+
+    - duration: 180
+      arrivalRate: 40000
+      name: "Push scaling further"
+
+    - duration: 180
+      arrivalRate: 2000
+      name: "Cooldown for scale down"
+
+scenarios:
+  - flow:
+      - get:
+          url: "/"
